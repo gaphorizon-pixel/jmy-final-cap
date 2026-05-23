@@ -1,0 +1,37 @@
+import subprocess
+import sys
+
+
+def setup_environment():
+    python_exe = sys.executable
+
+    print("🧹 RTX 5070(sm_120)을 위한 깨끗한 환경 조성 중...")
+    subprocess.run([
+        python_exe, "-m", "pip", "uninstall", "-y",
+        "torch", "torchvision", "torchaudio"
+    ])
+
+    print("\n📦 필수 라이브러리 설치 (numpy, pandas, openpyxl, gymnasium, matplotlib, scipy, pygame)...")
+    subprocess.run([
+        python_exe, "-m", "pip", "install",
+        "numpy",
+        "pandas",
+        "openpyxl",
+        "gymnasium",
+        "matplotlib",
+        "scipy",
+        "pygame"
+    ])
+
+    print("\n🔥 RTX 5070 전용 PyTorch 설치 중 (CUDA 12.8 기반)...")
+    subprocess.run([
+        python_exe, "-m", "pip", "install",
+        "torch", "torchvision", "torchaudio",
+        "--index-url", "https://download.pytorch.org/whl/cu128"
+    ])
+
+    print("\n✅ 모든 라이브러리 세팅이 완료되었습니다! 이제 5070이 불을 뿜을 겁니다.")
+
+
+if __name__ == "__main__":
+    setup_environment()
